@@ -137,9 +137,9 @@ def make(name, lines, title, ink='#0a0807'):
 
 def build():
     make('headline', [('NIKA MÜHL', None), ('PRE-PLAYOFF', '#e8231a'), ('WRAPPED.', None)], 'Nika Mühl Pre-Playoff Wrapped')
-    make('h-receipts', [('THE REGULAR SEASON', None), ('RECEIPTS.', '#ff3db4')], 'The Regular Season Receipts')
-    make('h-game', [('SMACK THE', None), ('GROUP CHAT.', '#f6e21c')], 'Smack the group chat')
-    make('h-closing', [('TRASH TALK.', None), ('FACT CHECKED.', '#ff3db4')], 'Trash talk. Fact checked.')
+    make('h-receipts', [('THE REGULAR SEASON', None), ('RECEIPTS.', None)], 'The Regular Season Receipts')
+    make('h-game', [('SMACK THE', None), ('GROUP CHAT.', None)], 'Smack the group chat')
+    make('h-closing', [('TRASH TALK.', None), ('FACT CHECKED.', None)], 'Trash talk. Fact checked.')
 
 
 if __name__ == '__main__':

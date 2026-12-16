@@ -117,7 +117,8 @@ FILTER = ('<filter id="crayon" x="-4%" y="-6%" width="108%" height="112%">'
 
 def make(name, lines, title, ink='#0a0807'):
     """lines: list of (text, smear_color or None). Writes docs/img/<name>.svg."""
-    rows = [(row(t, 0), smear) for t, smear in lines]
+    rows = [(row(spec[0], 0), spec[1]) for spec in lines]
+    inks = [spec[2] if len(spec) > 2 else ink for spec in lines]
     pad, gapy = 46, 178
     W = int(max(w for (_, w), _ in rows) + pad * 2)
     body = ''
@@ -125,7 +126,7 @@ def make(name, lines, title, ink='#0a0807'):
         y = pad + 14 + gapy * k
         sm = f'<path fill="{smear}" stroke="none" d="{smear_path(w)}"/>' if smear else ''
         tilt = f' rotate(-2 {w/2:.0f} 50)' if smear else ''
-        body += f'<g transform="translate({pad} {y}){tilt}">{sm}{svg}</g>'
+        body += f'<g stroke="{inks[k]}" transform="translate({pad} {y}){tilt}">{sm}{svg}</g>'
     H = int(pad * 2 + 14 + gapy * (len(rows) - 1) + 120)
     out = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">'
            f'<title>{title}</title><defs>{FILTER}</defs>'
@@ -139,6 +140,7 @@ def build():
     make('headline', [('NIKA MÜHL', None), ('PRE-PLAYOFF', '#e8231a'), ('WRAPPED.', None)], 'Nika Mühl Pre-Playoff Wrapped')
     make('h-receipts', [('THE REGULAR SEASON', None), ('RECEIPTS.', None)], 'The Regular Season Receipts')
     make('h-game', [('SMACK THE', None), ('GROUP CHAT.', None)], 'Smack the group chat')
+    make('h-damage', [('CHECK YOUR', None, '#fbf3dc'), ('OWN DAMAGE.', None, '#e8231a')], 'Check your own damage.')
     make('h-closing', [('TRASH TALK.', None), ('FACT CHECKED.', None)], 'Trash talk. Fact checked.')
 
 

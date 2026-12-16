@@ -106,3 +106,7 @@ The season and week labels in HTML are specific to the current 2026 edition; rev
 
 "Smack the group chat" at the bottom of the page is an original whack-a-manager game in `app.js` (`setupGame`). Managers' avatars pop out of nine holes for 30 seconds: +10 per smack, +100 for the rare golden football (the QB tackle bonus). Keys 1–9 map to the holes, and the best score is kept in the visitor's own browser (`localStorage`). The avatars in `img/avatars/` were cropped from the league's Sleeper screenshots that the owner supplied. Each smack shows a one-line roast that restates a fact from the stories. If a team changes its avatar or name, update `GAME_TEAMS` in `app.js`; the validator checks the roster and image files match.
 
+## Link previews
+
+`index.html` has Open Graph and Twitter tags, so shared links (iMessage, Slack, Discord) show a title, description and the 1200×630 card in `og-image.jpg`. `apple-touch-icon.png` is the icon and home-screen icon. Both are rendered from `scripts/share/og-card.html` and `scripts/share/icon.html` with headless Chrome (see the commands in those files' history). Open Graph needs absolute URLs, so the tags point at `https://ayakkala1.github.io/nika-muhl-wrapped/`; update them if the site moves. iMessage caches previews, so a link already sent won't update.
+

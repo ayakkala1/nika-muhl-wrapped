@@ -7,7 +7,7 @@ from the research. Headline values are checked here too. Narrative prose is revi
 import json, re
 from pathlib import Path
 AVATARS = ['chickenburrito1','miami','onjah','jettas','faith','mcchuds','clankerdraft','luke','jeantynal','puka','chubahut','ganjas']
-ALLOWED_IMAGES = {'img/jsn.jpg', 'img/sleeper.png'} | {f'img/avatars/{a}.png' for a in AVATARS}  # user-supplied: Saint JSN, Sleeper logo, league avatars (game)
+ALLOWED_IMAGES = {'img/jsn.jpg', 'img/sleeper.png', 'og-image.jpg', 'apple-touch-icon.png'} | {f'img/avatars/{a}.png' for a in AVATARS}  # user-supplied: Saint JSN, Sleeper logo, league avatars (game)
 ROOT=Path(__file__).resolve().parents[1]
 read=lambda p:json.loads((ROOT/p).read_text())
 s=read('docs/data/stories.json'); league=read('docs/data/league.json'); R=read('analysis/results.json')
@@ -92,5 +92,6 @@ for av in AVATARS: assert (ROOT/'docs'/'img'/'avatars'/f'{av}.png').is_file(),('
 assert all(f"'{av}'" in (ROOT/'docs'/'app.js').read_text() for av in AVATARS),'game roster out of sync with avatars'
 for name in ['index.html','style.css','app.js','data/stories.json']:
     for ref in re.findall(r'[\w./-]+\.(?:png|jpe?g)\b',(ROOT/'docs'/name).read_text(),re.I):
+        ref=ref.replace('//ayakkala1.github.io/nika-muhl-wrapped/','')  # absolute Open Graph URLs point at this site
         assert ref.lstrip('./') in ALLOWED_IMAGES,(name,'references an unexpected raster image',ref)
 print(f'Passed: {len(s)} stories, {checked} receipts (values and rankings) recomputed from results.json, 12 research-linked teams, headline values, source queries and site files.')

@@ -7,7 +7,7 @@ from the research. Headline values are checked here too. Narrative prose is revi
 import json, re
 from pathlib import Path
 AVATARS = ['chickenburrito1','miami','onjah','jettas','faith','mcchuds','clankerdraft','luke','jeantynal','puka','chubahut','ganjas']
-ALLOWED_IMAGES = {'img/jsn.jpg', 'img/sleeper.png', 'og-image.jpg', 'apple-touch-icon.png'} | {f'img/avatars/{a}.png' for a in AVATARS}  # user-supplied: Saint JSN, Sleeper logo, league avatars (game)
+ALLOWED_IMAGES = {'img/jsn.jpg', 'img/sleeper.png', 'og-image.jpg', 'apple-touch-icon.png'}  # SVG lettering in img/ is not raster | {f'img/avatars/{a}.png' for a in AVATARS}  # user-supplied: Saint JSN, Sleeper logo, league avatars (game)
 ROOT=Path(__file__).resolve().parents[1]
 read=lambda p:json.loads((ROOT/p).read_text())
 s=read('docs/data/stories.json'); league=read('docs/data/league.json'); R=read('analysis/results.json')

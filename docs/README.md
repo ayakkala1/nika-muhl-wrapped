@@ -120,3 +120,14 @@ python3 scripts/stamp_version.py
 
 This stamps a content hash into `index.html` (`style.css?v=…`, `app.js?v=…`, and `<meta name="site-version">`) and into `version.json`. Changed files get new URLs that no browser has cached, and `app.js` adds the same version to its data requests. Tabs that are already open check `version.json` when they come back into view (and every 5 minutes), and show a "Fresh receipts just dropped" bar with a Reload button when the site has changed. The validator fails if the stamp is out of date. A visitor who opens the page cold within 10 minutes of a deploy may still get the previous `index.html` once; their next visit or the update bar fixes it.
 
+## Hand-drawn lettering
+
+The hero headline and the section headings ("The Regular Season Receipts.", "Smack the group chat.", "Trash talk. Fact checked.") are images in `img/` (`headline.svg`, `h-receipts.svg`, `h-game.svg`, `h-closing.svg`). They're drawn in the style of the owner's own "Chicken" lettering: fat black crayon strokes with stubby twigs, fishbone ticks, tilted letters and a paint smear behind the second line. Each letter is hand-drawn as marker strokes in `scripts/share/lettering.py`. To change a heading's words or add a letter, edit that file, then run:
+
+```sh
+python3 scripts/share/lettering.py
+python3 scripts/stamp_version.py
+```
+
+Every image keeps its words in `alt` text, so screen readers still read the headings. The leaderboard heading stays in Archivo Black (`fonts/archivo-black.woff2`, SIL OFL) for the cleaner streetwear look.
+

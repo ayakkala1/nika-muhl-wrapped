@@ -1,6 +1,6 @@
 # League of Sickos — site foundation
 
-A buildless, responsive pre-playoff Wrapped for Nika mühl fans, styled as a grungy, hand-made zine. Everything needed to host lives in this folder. No framework, API key, third-party font, image file, analytics or install step is required, and the page makes no network requests beyond its own HTML, CSS, JS and JSON.
+A buildless, responsive pre-playoff Wrapped for Nika mühl fans, styled as a grungy, hand-made zine. Everything needed to host lives in this folder. No framework, API key, image file, analytics or install step is required. The one font (Gaegu) is self-hosted in `fonts/`, and the page makes no network requests beyond its own HTML, CSS, JS, JSON and font files.
 
 ## Local preview
 
@@ -45,15 +45,21 @@ Edit `data/stories.json`. Copy one existing object, assign a unique `id`, and fi
 }
 ```
 
-Optional long-form fields render in the story dialog (the "zine page") when present and are skipped when absent:
+Each story is written in four layers, each with its own job (avoid repeating one layer in the next):
+
+- **Card (`summary`):** one finding and a teaser, about 15–25 words. The validator enforces 12–26.
+- **Story (`narrative`, `verdict`):** short sections whose headings carry the story on their own, about 100–150 words for big investigations and less for small curiosities. Lead with specific incidents (a matchup, a benching, a transaction), not aggregates.
+- **Receipts (`evidence`):** 3–6 numbers, each with a context line (rank, baseline or comparison). **Don't hand-write these.** They're built from `analysis/results.json` by `scripts/receipts.py`, and the validator fails if the JSON differs. After editing that script, run `python3 scripts/receipts.py --write`.
+- **Fine print (`explainers`, `method`):** plain-language questions and answers first. The formulas (`tex`, rendered as MathML), limitations and research query sit in a collapsed "Show the math, sources and limits" section. Say which numbers are observed, estimated, hindsight or counterfactual.
 
 ```json
-"narrative": ["First paragraph of the story.", "Second paragraph."],
-"evidence": [{"label": "H2H wins", "value": "10"}, {"label": "Expected wins", "value": "7.82"}],
-"runner_up": "faith hurts sometimes (+2.09)"
+"narrative": [{"heading": "The 0.18-point heartbreak.", "text": "In Week 7 they outscored eight other teams and still lost."}],
+"verdict": "Optional one-line editorial verdict.",
+"runner_up": "faith hurts sometimes (+2.09)",
+"explainers": [{"question": "How do we measure schedule luck?", "answer": "Plain English first.", "tex": "\\text{Luck} = W - E"}]
 ```
 
-Cards show category, stamp, title, team, value, unit and summary; the dialog adds narrative, evidence and runner-up. Pending stories render as black "LOCKED" teaser cards and their dialog explains the chapter is still locked (unless a narrative is supplied).
+Pending stories render as black "LOCKED" teaser cards, and their dialog explains the chapter is still locked (unless a narrative is supplied).
 
 Categories automatically become filters. Colors: `green`, `purple`, `pink`, `orange`, `yellow`, `blue`, `paper`. Status: `ready` or `pending`. Use a query key from `analysis/results.json` as `source` (multiple keys separated by ` · `). Use `pending` for any finding whose evidence doesn't exist yet. Injury stories use `est_points_lost_core`, a gross estimate. Avoid calling schedule luck overall luck or FAAB return optimal bidding.
 
@@ -89,9 +95,14 @@ The three user-supplied artworks are mood references only and are **not publishe
 - **Crayon lines.** Inline SVG filters at the top of `index.html`: `#crayon` (feTurbulence + feDisplacementMap wobble, then a high-frequency noise mask that eats grain out of the stroke), `#rough` (wobble only, used behind boxes that hold text), `#scrawl` (jittery, chewed headline lettering) and `#boil-1..3` (three redraws flipped by a CSS `steps()` animation so doodles "boil" like hand animation). `#glow` makes the magenta void splatter.
 - **Wobbly boxes.** Cards, buttons, stickers and the dialog draw their fill and thick black border on a `::before` layer that gets `filter:url(#rough)`; the text above stays crisp. Hand-drawn corners come from asymmetric `border-radius` values (`--hand`, `--hand2`).
 - **Texture.** Paper/crayon grain is an inline SVG-noise data URI (`--grain`), plus a diagonal crayon hatch (`--hatch`) and a squiggle underline (`--squiggle`). No raster images.
-- **Lettering.** System fonts only (Impact/Arial Black/Courier/Georgia). `app.js` splits `[data-letters]` headings into individually tilted letters (words stay unbreakable; screen readers get one plain-text copy). "Bad decisions." style headings are ransom-note letters on clashing paper colors.
+- **Lettering.** Body text uses Gaegu (SIL Open Font License 1.1; license in `fonts/OFL.txt`), self-hosted in `fonts/` as Latin-only WOFF2 subsets (~40 KB total, made with fonttools `pyftsubset` from google/fonts `ofl/gaegu`). `size-adjust:128%` in the `@font-face` rules compensates for its small letters. Headlines and labels use system fonts (Impact/Arial Black/Courier). `app.js` splits `[data-letters]` headings into individually tilted letters (words stay unbreakable; screen readers get one plain-text copy). "Bad decisions." style headings are ransom-note letters on clashing paper colors.
 - **Doodles.** The hero critters (grinning moon, spiky splat, smoke clouds, magenta blob, acid worm), the void gremlin, drips and the trophy are original inline SVG. Googly-eye pupils follow the pointer.
 - **Palette.** Blaze orange `#f2760a`, acid green `#a6f53b`, hot magenta `#ff3db4`, electric blue `#1f3ff2`, lemon `#f6e21c`, tomato `#f2402a`, dusty lavender `#a395e6`, deep black `#0b0a0c`, paper `#fbf3dc`. The leaderboard is the dark "void" section with glowing magenta splatter.
 - **Accessibility.** Body text is unfiltered and meets AA contrast on each card color (white text on blue). Focus is a black ring with a yellow halo that shows on every background. `prefers-reduced-motion` stops boiling lines, the ticker marquee, hover motion and pupil tracking. Decorative SVG is `aria-hidden`.
 
 The season and week labels in HTML are specific to the current 2026 edition; review them when making another season's site. The 84-matchup hero figure is the 12-team, 14-week head-to-head scope, not median games. Nothing fetches live Sleeper data in a visitor's browser.
+
+## Bonus round game
+
+"Smack the group chat" at the bottom of the page is an original whack-a-manager game in `app.js` (`setupGame`). Managers' avatars pop out of nine holes for 30 seconds: +10 per smack, +100 for the rare golden football (the QB tackle bonus). Keys 1–9 map to the holes, and the best score is kept in the visitor's own browser (`localStorage`). The avatars in `img/avatars/` were cropped from the league's Sleeper screenshots that the owner supplied. Each smack shows a one-line roast that restates a fact from the stories. If a team changes its avatar or name, update `GAME_TEAMS` in `app.js`; the validator checks the roster and image files match.
+

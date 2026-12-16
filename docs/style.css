@@ -160,7 +160,7 @@ h2 em{font-style:normal}
 .team-search{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:.9rem;font-weight:700;color:var(--green)}
 input{font-family:var(--body);font-size:1.05rem;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:0 0 0 3px var(--green);padding:10px 14px;min-width:270px;border-radius:var(--hand2)}
 input::placeholder{color:#55505a}
-#metric-description{font-size:.95rem;max-width:780px;margin-bottom:26px}
+#metric-description{font-size:.95rem;max-width:780px;margin-bottom:26px;white-space:pre-line}
 .table-wrap{overflow:auto;background:var(--paper) var(--grain);color:var(--ink);border:5px solid var(--ink);box-shadow:8px 8px 0 var(--magenta),0 0 40px rgba(255,47,176,.35);border-radius:6px 14px 4px 18px;position:relative}
 table{border-collapse:collapse;width:100%;text-align:left;font-size:.95rem}
 th{background:var(--ink);color:var(--yellow);font-family:var(--mono);font-size:.875rem;padding:14px 20px;white-space:nowrap;letter-spacing:.04em}

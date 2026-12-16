@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Local DuckDB environment and transient WAL
+.venv-duckdb/
+*.duckdb.wal

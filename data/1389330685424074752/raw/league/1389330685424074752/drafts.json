@@ -1,0 +1,62 @@
+[
+  {
+    "created": 1785604757222,
+    "creators": [
+      "1121873261987463168"
+    ],
+    "draft_id": "1389330685424074753",
+    "draft_order": {
+      "1121873261987463168": 1,
+      "1121890064407068672": 4,
+      "1125622902549774336": 7,
+      "1257437960287031296": 3,
+      "1257479182506528768": 10,
+      "1257775156055511040": 11,
+      "1262851382830977024": 9,
+      "1264810495873929216": 8,
+      "1389331621471059968": 5,
+      "1389352924127191040": 2,
+      "1389385838776844288": 6,
+      "868905269885853696": 12
+    },
+    "last_message_id": "1402821416755179520",
+    "last_message_time": 1788821198218,
+    "last_picked": 1788821197342,
+    "league_id": "1389330685424074752",
+    "metadata": {
+      "description": "",
+      "name": "Nika mühl fans",
+      "scoring_type": "ppr",
+      "show_team_names": "0"
+    },
+    "season": "2026",
+    "season_type": "regular",
+    "settings": {
+      "alpha_sort": 0,
+      "autopause_enabled": 0,
+      "autopause_end_time": 1020,
+      "autopause_start_time": 300,
+      "autostart": 0,
+      "cpu_autopick": 1,
+      "enforce_position_limits": 1,
+      "nomination_timer": 60,
+      "pick_timer": 60,
+      "player_type": 0,
+      "reversal_round": 0,
+      "rounds": 15,
+      "slots_bn": 5,
+      "slots_def": 1,
+      "slots_flex": 2,
+      "slots_k": 1,
+      "slots_qb": 1,
+      "slots_rb": 2,
+      "slots_te": 1,
+      "slots_wr": 2,
+      "teams": 12
+    },
+    "sport": "nfl",
+    "start_time": 1788817488069,
+    "status": "complete",
+    "type": "snake"
+  }
+]

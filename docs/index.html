@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f2760a">
+<meta name="description" content="Nika mühl fans: a pre-playoff fantasy football recap. The wins, bad luck, waiver heroes and receipts from Weeks 1–14.">
+<title>League of Sickos — 2026 Wrapped</title>
+<link rel="stylesheet" href="./style.css">
+<script defer src="./app.js"></script>
+</head>
+<body>
+<!-- Hand-made line filters. Everything decorative on the page borrows these: no images, no fonts, no network. -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- crayon: wobbly displacement + speckled grain eaten out of the stroke -->
+    <filter id="crayon" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="7" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="1" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.05" result="mask"/>
+      <feComposite in="wob" in2="mask" operator="in"/>
+    </filter>
+    <!-- rough: wobble only, for boxes that hold text -->
+    <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="9" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="9" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <!-- scrawl: jittery, chewed lettering for big headlines -->
+    <filter id="scrawl" x="-5%" y="-10%" width="110%" height="120%">
+      <feTurbulence type="turbulence" baseFrequency="0.06" numOctaves="2" seed="3" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="wob"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="6" result="grain"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.8 0 0 0 1.75" result="mask"/>
+      <feComposite in="wob" in2="mask" operator="in"/>
+    </filter>
+    <!-- boil-1..3: the same line redrawn three times, flipped through for a hand-animated jitter -->
+    <filter id="boil-1"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil-2"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <filter id="boil-3"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter>
+    <!-- glow: magenta void splatter -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <symbol id="star" viewBox="0 -8 100 116"><path d="M49,10 L57,31 L79,16 L72,35 L95,39 L71,52 L99,77 L65,66 L69,106 L50,75 L35,84 L34,67 L18,71 L21,56 L0,44 L29,37 L26,21 L41,30Z"/></symbol>
+    <symbol id="splat" viewBox="55 50 195 180"><path d="M178 150 Q176 157 233 184 Q174 163 171 179 Q170 186 182 225 Q161 189 150 182 Q140 185 120 213 Q132 181 129 168 Q111 172 61 183 Q107 162 125 150 Q117 141 92 127 Q120 133 130 121 Q137 127 110 56 Q143 125 150 115 Q157 124 181 89 Q163 126 179 130 Q189 128 244 119 Q193 138 187 150Z"/><circle cx="240" cy="210" r="7"/><circle cx="75" cy="105" r="5"/><circle cx="200" cy="65" r="4"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#stories">Skip to the stories</a>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="League of Sickos home"><svg class="brand-icon" viewBox="0 0 42 42" aria-hidden="true"><path d="M20,1 L24,13 L34,6 L27,17 L41,20 L27,22 L36,34 L22,26 L18,42 L17,28 L10,31 L14,22 L3,21 L13,18 L5,5 L17,12Z"/></svg> LEAGUE OF SICKOS</a>
+  <nav aria-label="Main navigation"><a href="#stories">The stories</a><a href="#league">The receipts</a><a href="#about">Fine print</a></nav>
+  <span class="edition">2026 EDITION</span>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="tiny-star" aria-hidden="true">✷</span> NIKA MÜHL FANS / PRE-PLAYOFF RECAP</div>
+    <h1 class="scrawl-head"><span class="sr-only">What a sick season.</span><span aria-hidden="true"><span class="word" data-letters>WHAT A</span><br><span class="season"><span data-letters>SICK</span><svg class="drip" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M0 0H300V10L205 10C203 25 205 35 197 35C188 35 190 25 188 10L154 10C151 22 154 32 143 32C131 32 135 22 131 10L122 10C120 19 122 27 115 27C107 27 110 19 107 10L58 10C55 26 58 38 50 38C42 38 45 26 42 10L20 10C18 25 20 36 13 36C6 36 8 25 6 10L0 10Z"/></svg></span><br><span class="word" data-letters>SEASON</span><span class="period">.</span></span></h1>
+    <p class="hero-lede">14 weeks of questionable decisions.<br>Finally, the numbers to back them up.</p>
+    <a class="button black" href="#stories">Open the evidence <span aria-hidden="true">✳</span></a>
+    <div class="hero-note">your group chat has entered the chat.</div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg class="stage boil" viewBox="0 0 600 640" focusable="false">
+      <g filter="url(#crayon)" stroke="#0b0a0c" stroke-linejoin="round" stroke-linecap="round">
+        <!-- lavender smoke -->
+        <path fill="#a395e6" stroke-width="7" d="M210 92 C224 52 292 50 312 78 C334 46 404 52 412 92 C452 84 476 112 452 134 C420 150 388 128 360 142 C330 158 296 136 270 148 C236 162 196 142 210 92Z"/>
+        <path fill="none" stroke-width="6" d="M300 120 c-14 -16 10 -30 22 -14 M372 112 c12 -18 34 -2 22 10"/>
+        <path fill="#a395e6" stroke-width="7" d="M18 560 C30 520 82 528 96 548 C120 520 170 532 168 566 C204 566 214 600 186 612 C150 622 128 600 98 612 C62 624 8 604 18 560Z"/>
+        <path fill="none" stroke-width="6" d="M70 580 c-6 -18 22 -24 24 -6"/>
+        <!-- grinning crescent moon -->
+        <path fill="#f6e21c" stroke-width="9" d="M150 46 A120 120 0 1 0 290 206 A106 106 0 0 1 150 46Z"/>
+        <path fill="#fff" stroke-width="6" d="M118 208 C150 232 196 236 222 220 C214 248 158 256 118 208Z"/>
+        <path fill="none" stroke-width="4" d="M146 222 l3 18 M170 228 l1 20 M194 228 l-1 18"/>
+        <!-- red spiky splat -->
+        <path fill="#f2402a" stroke-width="8" transform="translate(40 40) scale(.9)" d="M382 330 Q376 348 478 421 Q369 365 364 389 Q331 371 366 483 Q320 377 316 386 Q296 401 271 481 Q279 398 274 383 Q257 375 128 482 Q248 364 219 350 Q223 339 158 314 Q223 321 242 309 Q221 279 133 176 Q236 261 262 260 Q283 274 275 117 Q297 271 316 266 Q326 269 360 194 Q340 277 350 280 Q344 307 476 255 Q348 319 387 330Z"/>
+        <!-- black smoke swirl -->
+        <path fill="none" stroke-width="22" d="M500 40 c56 -6 72 58 26 70 c-34 8 -44 -34 -16 -38 M512 150 c-30 30 10 60 40 40"/>
+        <!-- magenta blob critter -->
+        <path fill="#ff3db4" stroke-width="9" d="M196 520 C186 452 250 418 306 438 C364 456 378 520 356 574 C334 626 214 628 196 520Z"/>
+        <path fill="#f2402a" stroke-width="6" d="M262 560 C264 586 290 594 294 562 Z"/>
+        <path fill="none" stroke-width="7" d="M246 552 C270 566 300 566 324 548"/>
+        <!-- acid green worm -->
+        <path fill="none" stroke-width="50" d="M548 610 C496 560 586 508 536 448 C506 410 532 360 572 362"/>
+        <path fill="none" stroke="#a6f53b" stroke-width="36" d="M548 610 C496 560 586 508 536 448 C506 410 532 360 572 362"/>
+        <!-- electric blue scribble -->
+        <path fill="none" stroke="#1f3ff2" stroke-width="12" d="M40 380 l30 -40 l18 34 l26 -44 l20 38 l24 -36"/>
+        <!-- stars -->
+        <use href="#star" x="420" y="190" width="70" height="80" fill="#f6e21c" stroke-width="6"/>
+        <use href="#star" x="30" y="260" width="48" height="56" fill="#ff3db4" stroke-width="7"/>
+        <use href="#star" x="440" y="560" width="44" height="50" fill="#1f3ff2" stroke-width="7"/>
+      </g>
+      <!-- googly eyes: drawn crisp, pupils follow the pointer -->
+      <g class="eyes" stroke="#0b0a0c">
+        <g class="eye" transform="translate(110 150)"><circle r="24" fill="#fff" stroke-width="6"/><circle class="pupil" r="10" fill="#0b0a0c" stroke="none"/></g>
+        <g class="eye" transform="translate(252 496)"><circle r="22" fill="#fff" stroke-width="6"/><circle class="pupil" r="10" fill="#0b0a0c" stroke="none"/></g>
+        <g class="eye" transform="translate(304 500)"><circle r="18" fill="#fff" stroke-width="6"/><circle class="pupil" r="8" fill="#0b0a0c" stroke="none"/></g>
+        <g class="eye" transform="translate(562 350)"><circle r="17" fill="#fff" stroke-width="5"/><circle class="pupil" r="7" fill="#0b0a0c" stroke="none"/></g>
+        <g class="eye" transform="translate(592 368)"><circle r="14" fill="#fff" stroke-width="5"/><circle class="pupil" r="6" fill="#0b0a0c" stroke="none"/></g>
+        <g class="eye" transform="translate(318 326)"><circle r="30" fill="#fff" stroke-width="7"/><circle class="pupil" r="13" fill="#0b0a0c" stroke="none"/></g>
+      </g>
+    </svg>
+    <span class="art-label tape-top">ALL FEELINGS.<br>ACTUAL NUMBERS.</span>
+    <span class="season-sticker"><svg viewBox="-5 -10 215 225" aria-hidden="true"><path d="M96,1 L115,29 L137,26 L144,35 L167,42 L165,75 L196,84 L161,101 L208,127 L168,133 L163,153 L143,158 L138,172 L111,168 L96,211 L79,178 L55,199 L50,164 L31,148 L45,131 L5,114 L35,99 L8,79 L34,70 L13,29 L51,35 L56,-7 L88,40Z"/></svg><b>2026</b><small>UNFILTERED</small></span>
+  </div>
+</section>
+
+<div class="ticker" role="group" aria-label="Season scope: 12 teams, 14 weeks, 84 matchups, zero excuses, pre-playoffs only">
+  <div class="ticker-track" aria-hidden="true">
+    <span>12 TEAMS</span><b>✳</b><span>14 WEEKS</span><b>✳</b><span>84 MATCHUPS</span><b>✳</b><span>ZERO EXCUSES</span><b>✳</b><span>PRE-PLAYOFFS ONLY</span><b>✳</b>
+    <span>12 TEAMS</span><b>✳</b><span>14 WEEKS</span><b>✳</b><span>84 MATCHUPS</span><b>✳</b><span>ZERO EXCUSES</span><b>✳</b><span>PRE-PLAYOFFS ONLY</span><b>✳</b>
+  </div>
+</div>
+<svg class="drips drips-black" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1200V18L1118 18C1114 45 1118 64 1104 64C1091 64 1095 45 1091 18L1000 18C997 39 1000 56 988 56C976 56 980 39 976 18L970 18C965 45 970 64 955 64C939 64 944 45 939 18L924 18C921 28 924 41 913 41C901 41 905 28 901 18L765 18C760 36 765 52 750 52C735 52 739 36 735 18L658 18C654 45 658 64 643 64C628 64 633 45 628 18L495 18C492 32 495 45 484 45C473 45 476 32 473 18L383 18C381 29 383 41 376 41C368 41 370 29 368 18L351 18C346 21 351 30 336 30C322 30 327 21 322 18L295 18C293 38 295 54 289 54C282 54 284 38 282 18L254 18C249 25 254 36 238 36C222 36 227 25 222 18L205 18C201 28 205 40 193 40C181 40 184 28 181 18L145 18C142 42 145 59 135 59C126 59 129 42 126 18L104 18C99 23 104 32 88 32C73 32 78 23 73 18L0 18Z"/></svg>
+
+<section class="stories section" id="stories">
+  <div class="section-head">
+    <div><p class="eyebrow">THE REGULAR SEASON, WITH RECEIPTS</p><h2 class="scrawl-head"><span data-letters>Good teams.</span><br><em class="ransom" data-letters>Bad decisions.</em></h2></div>
+    <p class="scribble-note">The lucky breaks. The almosts. The waiver-wire miracles. Pick a rabbit hole.</p>
+  </div>
+  <div class="filter-row" id="filters" role="group" aria-label="Filter stories"></div>
+  <p id="story-count" class="sr-only" aria-live="polite"></p>
+  <div class="story-grid" id="story-grid"><p class="loading">Opening the evidence…</p></div>
+  <noscript><p>Enable JavaScript to explore the findings, or read the <a href="./data/stories.json">story dataset</a>.</p></noscript>
+</section>
+
+<section class="league section void" id="league">
+  <svg class="void-splat s1" aria-hidden="true" focusable="false"><use href="#splat"/></svg>
+  <svg class="void-splat s2" aria-hidden="true" focusable="false"><use href="#splat"/></svg>
+  <svg class="void-splat s3" aria-hidden="true" focusable="false"><use href="#splat"/></svg>
+  <div class="section-head">
+    <div><p class="eyebrow">EVERYBODY GETS A RECEIPT</p><h2 class="scrawl-head"><span data-letters>Check your</span><br><em class="glow-em" data-letters>own damage.</em></h2></div>
+    <svg class="critter boil" viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+      <g filter="url(#crayon)" stroke="#0b0a0c" stroke-width="7" stroke-linejoin="round">
+        <use href="#star" x="22" y="0" width="116" height="80" fill="#1f3ff2"/>
+        <path fill="#a6f53b" d="M30 96 C24 54 70 36 100 44 C138 54 146 96 132 124 C116 154 40 150 30 96Z"/>
+        <path fill="#fff" d="M58 112 L66 122 L74 112 L82 122 L90 112 L98 122 L106 112 C96 136 66 136 58 112Z"/>
+      </g>
+      <g class="eyes" stroke="#0b0a0c">
+        <g class="eye" transform="translate(66 82)"><circle r="16" fill="#fff" stroke-width="5"/><circle class="pupil" r="7" fill="#0b0a0c" stroke="none"/></g>
+        <g class="eye" transform="translate(104 80)"><circle r="13" fill="#fff" stroke-width="5"/><circle class="pupil" r="6" fill="#0b0a0c" stroke="none"/></g>
+      </g>
+    </svg>
+  </div>
+  <div class="league-controls">
+    <div class="tabs" role="group" aria-label="Leaderboard metric"><button data-metric="luck" aria-pressed="true">Schedule luck</button><button data-metric="faab" aria-pressed="false">FAAB return</button><button data-metric="playoffs" aria-pressed="false">No median</button></div>
+    <label class="team-search">Find your team<input id="team-search" type="search" placeholder="Type a team name…" autocomplete="off"></label>
+  </div>
+  <p id="metric-description"></p>
+  <div class="table-wrap"><table><caption class="sr-only">League leaderboard</caption><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+  <p class="table-note" id="table-note"></p>
+</section>
+
+<section class="closing section" id="about">
+  <div class="closing-art" aria-hidden="true">
+    <svg class="boil" viewBox="0 0 400 460" focusable="false">
+      <use href="#splat" x="10" y="0" width="380" height="350" fill="#ff2fb0" filter="url(#glow)"/>
+      <g filter="url(#crayon)" stroke="#0b0a0c" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+        <path fill="none" stroke="#f6e21c" stroke-width="14" d="M118 150 C60 150 60 230 130 236 M282 150 C340 150 340 230 270 236"/>
+        <path fill="#dfe3ff" d="M110 130 L290 130 C290 230 250 270 200 272 C150 270 110 230 110 130Z"/>
+        <ellipse cx="200" cy="130" rx="96" ry="24" fill="#1f3ff2"/>
+        <path fill="#dfe3ff" d="M184 272 C186 300 170 320 188 336 L212 336 C230 320 214 300 216 272Z"/>
+        <path fill="#1f3ff2" d="M120 380 C120 346 150 334 200 334 C250 334 280 346 280 380Z"/>
+        <path fill="#f2402a" d="M176 196 C196 186 214 196 222 214 C200 232 180 224 176 196Z"/>
+        <path fill="none" stroke-width="6" d="M150 248 c20 10 80 10 100 0"/>
+      </g>
+      <g class="eyes" stroke="#0b0a0c">
+        <g class="eye" transform="translate(160 176)"><circle r="26" fill="#fff" stroke-width="7"/><circle class="pupil" r="11" fill="#0b0a0c" stroke="none"/></g>
+        <g class="eye" transform="translate(238 172)"><circle r="22" fill="#fff" stroke-width="7"/><circle class="pupil" r="10" fill="#0b0a0c" stroke="none"/></g>
+      </g>
+      <text x="200" y="430" text-anchor="middle" class="trophy-caption">TROPHY PENDING</text>
+    </svg>
+  </div>
+  <div>
+    <p class="eyebrow">THE SEASON ENDS. THE RECEIPTS DON'T.</p>
+    <h2 class="scrawl-head"><span data-letters>Trash talk.</span><br><em class="ransom" data-letters>Fact checked.</em></h2>
+    <p>This is the first chapter of our league's Wrapped. More findings will land here as the research grows.</p>
+    <details><summary>How we counted the chaos</summary><p>2026 regular season, Weeks 1–14. Matchups, standings and transactions come from a saved Sleeper export. Team names reflect the capture-time snapshot. Schedule luck is opponent draw; FAAB return is realized starter production. Neither proves managerial skill.</p><p>Each story includes its method. Injury awards stay unassigned until historical data exists. The standings and FAAB calculations passed the research validation checks.</p><a href="./data/league.json">View the league aggregates</a> · <a href="./data/stories.json">View the story data</a></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="drips drips-up" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 0H1200V15L1199 15C1196 40 1199 56 1189 56C1179 56 1182 40 1179 15L999 15C996 42 999 60 990 60C981 60 984 42 981 15L848 15C846 32 848 46 842 46C835 46 837 32 835 15L777 15C774 33 777 48 767 48C758 48 761 33 758 15L603 15C601 34 603 49 594 49C585 49 588 34 585 15L563 15C559 33 563 47 552 47C541 47 544 33 541 15L332 15C330 18 332 26 325 26C317 26 320 18 317 15L294 15C292 41 294 58 286 58C278 58 281 41 278 15L246 15C244 39 246 56 237 56C227 56 230 39 227 15L166 15C164 36 166 52 159 52C152 52 154 36 152 15L124 15C120 41 124 58 111 58C97 58 101 41 97 15L48 15C44 29 48 42 34 42C19 42 23 29 19 15L0 15Z"/></svg>
+  <a class="brand" href="#home">✳ LEAGUE OF SICKOS</a><span>Nika mühl fans · 2026 · Weeks 1–14</span><span>Made for the group chat.</span>
+</footer>
+
+<dialog id="story-dialog" aria-labelledby="dialog-title">
+  <button class="close" aria-label="Close story"><span aria-hidden="true">✕</span></button>
+  <div id="dialog-content"></div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,449 @@
+{
+  "league_id": "1389330685424074752",
+  "name": "Nika m\u00fchl fans",
+  "season": "2026",
+  "built_at_utc": "2026-12-16T04:09:43.572272+00:00",
+  "offline_rebuild": true,
+  "regular_season_end_week": 14,
+  "last_completed_week": 14,
+  "transaction_weeks_fetched": [
+    0,
+    18
+  ],
+  "tables": {
+    "leagues": {
+      "rows": 1,
+      "columns": [
+        "league_id",
+        "season",
+        "name",
+        "regular_season_end_week",
+        "last_completed_week",
+        "median_game",
+        "starting_faab",
+        "settings_json",
+        "scoring_json",
+        "positions_json"
+      ]
+    },
+    "managers": {
+      "rows": 12,
+      "columns": [
+        "league_id",
+        "season",
+        "user_id",
+        "username",
+        "display_name",
+        "team_name"
+      ]
+    },
+    "rosters_snapshot": {
+      "rows": 12,
+      "columns": [
+        "league_id",
+        "season",
+        "roster_id",
+        "owner_id",
+        "team_name",
+        "co_owners_json",
+        "fpts",
+        "fpts_against",
+        "fpts_against_decimal",
+        "fpts_decimal",
+        "losses",
+        "ppts",
+        "ppts_decimal",
+        "ties",
+        "total_moves",
+        "waiver_budget_used",
+        "waiver_position",
+        "wins"
+      ]
+    },
+    "roster_players_snapshot": {
+      "rows": 191,
+      "columns": [
+        "league_id",
+        "season",
+        "roster_id",
+        "player_id",
+        "is_starter",
+        "is_reserve",
+        "is_taxi"
+      ]
+    },
+    "team_weeks": {
+      "rows": 168,
+      "columns": [
+        "league_id",
+        "season",
+        "week",
+        "roster_id",
+        "matchup_id",
+        "is_complete",
+        "points",
+        "reported_points",
+        "custom_points",
+        "opponent_roster_id",
+        "opponent_points",
+        "h2h_result",
+        "league_median",
+        "median_result",
+        "all_play_wins",
+        "all_play_ties",
+        "margin"
+      ]
+    },
+    "player_weeks": {
+      "rows": 2709,
+      "columns": [
+        "league_id",
+        "season",
+        "week",
+        "roster_id",
+        "player_id",
+        "is_starter",
+        "points",
+        "is_complete"
+      ]
+    },
+    "lineup_slots": {
+      "rows": 1680,
+      "columns": [
+        "league_id",
+        "season",
+        "week",
+        "roster_id",
+        "slot_index",
+        "slot",
+        "player_id",
+        "points"
+      ]
+    },
+    "transactions": {
+      "rows": 410,
+      "columns": [
+        "league_id",
+        "season",
+        "transaction_id",
+        "type",
+        "status",
+        "week",
+        "created_ms",
+        "status_updated_ms",
+        "creator",
+        "is_pre_playoffs",
+        "faab_bid",
+        "metadata_json"
+      ]
+    },
+    "transaction_rosters": {
+      "rows": 414,
+      "columns": [
+        "league_id",
+        "season",
+        "transaction_id",
+        "roster_id"
+      ]
+    },
+    "transaction_players": {
+      "rows": 613,
+      "columns": [
+        "league_id",
+        "season",
+        "transaction_id",
+        "roster_id",
+        "player_id",
+        "action"
+      ]
+    },
+    "faab_transfers": {
+      "rows": 2,
+      "columns": [
+        "league_id",
+        "season",
+        "transaction_id",
+        "item_index",
+        "sender_roster_id",
+        "receiver_roster_id",
+        "amount",
+        "is_pre_playoffs",
+        "status"
+      ]
+    },
+    "regular_season_records": {
+      "rows": 12,
+      "columns": [
+        "league_id",
+        "season",
+        "roster_id",
+        "points_for",
+        "weeks",
+        "points_against",
+        "h2h_W",
+        "median_W",
+        "all_play_wins",
+        "all_play_ties",
+        "all_play_games",
+        "median_L",
+        "h2h_L",
+        "h2h_T",
+        "median_T",
+        "wins",
+        "losses",
+        "ties"
+      ]
+    },
+    "faab_summary": {
+      "rows": 12,
+      "columns": [
+        "league_id",
+        "season",
+        "roster_id",
+        "starting_budget",
+        "successful_bid_spend",
+        "received",
+        "sent",
+        "inferred_remaining",
+        "snapshot_budget_used",
+        "completed_transactions",
+        "waiver_transactions",
+        "trade_transactions",
+        "free_agent_transactions"
+      ]
+    },
+    "drafts": {
+      "rows": 1,
+      "columns": [
+        "league_id",
+        "season",
+        "draft_id",
+        "details_json"
+      ]
+    },
+    "draft_picks": {
+      "rows": 180,
+      "columns": [
+        "league_id",
+        "season",
+        "draft_id",
+        "draft_slot",
+        "is_keeper",
+        "metadata",
+        "pick_no",
+        "picked_by",
+        "player_id",
+        "reactions",
+        "roster_id",
+        "round"
+      ]
+    },
+    "winners_bracket": {
+      "rows": 7,
+      "columns": [
+        "league_id",
+        "season",
+        "item_index",
+        "details_json"
+      ]
+    },
+    "losers_bracket": {
+      "rows": 7,
+      "columns": [
+        "league_id",
+        "season",
+        "item_index",
+        "details_json"
+      ]
+    },
+    "players": {
+      "rows": 311,
+      "columns": [
+        "league_id",
+        "season",
+        "player_id",
+        "full_name",
+        "position",
+        "team",
+        "status",
+        "fantasy_positions_json"
+      ]
+    },
+    "injury_reports": {
+      "rows": 4511,
+      "columns": [
+        "league_id",
+        "season",
+        "week",
+        "player_id",
+        "gsis_id",
+        "is_league_player",
+        "full_name",
+        "position",
+        "nfl_team",
+        "report_status",
+        "report_primary_injury",
+        "report_secondary_injury",
+        "practice_status",
+        "practice_primary_injury",
+        "practice_secondary_injury",
+        "source"
+      ]
+    },
+    "player_week_availability": {
+      "rows": 3962,
+      "columns": [
+        "league_id",
+        "season",
+        "week",
+        "player_id",
+        "full_name",
+        "position",
+        "gsis_id",
+        "nfl_team",
+        "nfl_game_id",
+        "nfl_bye",
+        "nfl_roster_status",
+        "nfl_roster_status_code",
+        "report_status",
+        "practice_status",
+        "report_primary_injury",
+        "played",
+        "offense_snaps",
+        "offense_pct",
+        "st_snaps",
+        "availability",
+        "injury_absence",
+        "roster_id",
+        "is_starter",
+        "fantasy_points",
+        "league_zero_points_nonbye",
+        "player_value_ppg",
+        "is_core_for_roster",
+        "est_points_lost"
+      ]
+    },
+    "team_week_injuries": {
+      "rows": 168,
+      "columns": [
+        "league_id",
+        "season",
+        "week",
+        "roster_id",
+        "rostered_players",
+        "injury_absences",
+        "injured_reserve_absences",
+        "designated_players",
+        "questionable_played",
+        "core_starter_absences",
+        "started_while_out",
+        "est_points_lost_core",
+        "est_points_lost_all",
+        "absences_unvalued",
+        "unknown_availability",
+        "league_zero_points_nonbye",
+        "core_out_players",
+        "started_while_out_players"
+      ]
+    }
+  },
+  "validation_issues": [],
+  "injuries": {
+    "built_at_utc": "2026-12-16T04:31:08.044932+00:00",
+    "offline_rebuild": true,
+    "script": "scripts/collect_injuries.py",
+    "sources": {
+      "injuries": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/injuries/injuries_2026.csv.gz",
+        "fetched_at_utc": "2026-12-16T04:30:35.154403+00:00",
+        "sha256": "bf75394f00117ca159fa85c29d27792284dbf2f99df008910584a66642aabb2c",
+        "bytes": 97997,
+        "file": "raw/injuries/injuries_2026.csv.gz"
+      },
+      "weekly_rosters": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/weekly_rosters/roster_weekly_2026.csv.gz",
+        "fetched_at_utc": "2026-12-16T04:30:35.752673+00:00",
+        "sha256": "c99d044a10c08d4a794e9f6e8c9ee7fc13309ef514b94aef620fa6042208ecaf",
+        "bytes": 671146,
+        "file": "raw/injuries/roster_weekly_2026.csv.gz"
+      },
+      "snap_counts": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv.gz",
+        "fetched_at_utc": "2026-12-16T04:30:36.646422+00:00",
+        "sha256": "9d574846b30420c2c171e7a4527f81b6ce9074bf0bcf5b96b575ad7575a45dac",
+        "bytes": 368173,
+        "file": "raw/injuries/snap_counts_2026.csv.gz"
+      },
+      "schedules": {
+        "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv.gz",
+        "fetched_at_utc": "2026-12-16T04:30:37.281387+00:00",
+        "sha256": "86f909832df86a27a0e9ccda3cd66a0a9e82e4f1c1ea7118b57bb85d95c0c132",
+        "bytes": 519114,
+        "file": "raw/injuries/games.csv.gz"
+      }
+    },
+    "license": "nflverse data, CC-BY 4.0",
+    "tables": [
+      "injury_reports",
+      "player_week_availability",
+      "team_week_injuries"
+    ],
+    "coverage": {
+      "weeks": [
+        1,
+        14
+      ],
+      "injury_report_weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "injury_report_rows": 4511,
+      "weekly_roster_rows": 34008,
+      "weekly_roster_duplicate_rows_dropped": 1,
+      "snap_count_rows": 19416,
+      "snap_count_unmapped_pfr_ids": 0,
+      "reg_games": 208,
+      "games_missing_snap_counts": [],
+      "league_non_def_players": 283,
+      "league_players_matched": 283,
+      "match_methods": {
+        "nflverse_sleeper_id": 279,
+        "name_position": 3,
+        "sleeper_gsis_id": 1
+      },
+      "unmatched_players": [],
+      "held_player_weeks": 2513,
+      "held_player_weeks_unknown_availability": 0,
+      "injury_report_rows_mapped_to_sleeper": 3854,
+      "played_false_but_nonzero_fantasy_points": 0,
+      "held_players_matched": 280,
+      "held_players": 280
+    },
+    "positional_starter_benchmark_ppg": {
+      "K": 9.0,
+      "QB": 17.95,
+      "RB": 12.9,
+      "TE": 9.4,
+      "WR": 11.8
+    },
+    "method": {
+      "played": "Any offense/defense/special-teams snap in nflverse snap_counts (PFR) for that game. NULL when the player is unmatched or the game lacks snap data.",
+      "injury_absence": "Team had a game, player did not play, and (NFL roster status RES with code R01/R48 [IR] or R04 [PUP]) or official report status Out/Doubtful/Questionable that week, or a continuing injury (no game played since an earlier injury absence, still on the NFL roster).",
+      "player_value_ppg": "Mean league fantasy points (player_weeks.points) over weeks the player played, across all fantasy rosters; only weeks the player was on a fantasy roster have points.",
+      "is_core_for_roster": "Player started for that fantasy roster in >=50% of the weeks he played while on it (needs >=2 such weeks); otherwise player_value_ppg >= median started score at his position.",
+      "est_points_lost": "player_value_ppg for each injury-absence week while on a fantasy roster. Gross, not net of the replacement who started instead."
+    }
+  }
+}

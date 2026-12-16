@@ -1,0 +1,3 @@
+league_id,season,transaction_id,item_index,sender_roster_id,receiver_roster_id,amount,is_pre_playoffs,status
+1389330685424074752,2026,1425997895902982144,0,6,7,2,1,complete
+1389330685424074752,2026,1425997895902982144,1,7,6,1,1,complete

@@ -110,3 +110,13 @@ The season and week labels in HTML are specific to the current 2026 edition; rev
 
 `index.html` has Open Graph and Twitter tags, so shared links (iMessage, Slack, Discord) show a title, description and the 1200×630 card in `og-image.jpg`. `apple-touch-icon.png` is the icon and home-screen icon. Both are rendered from `scripts/share/og-card.html` and `scripts/share/icon.html` with headless Chrome (see the commands in those files' history). Open Graph needs absolute URLs, so the tags point at `https://ayakkala1.github.io/nika-muhl-wrapped/`; update them if the site moves. iMessage caches previews, so a link already sent won't update.
 
+## Updates and caching
+
+GitHub Pages caches every file for 10 minutes, and that can't be changed. So after editing anything in `docs/`, run:
+
+```sh
+python3 scripts/stamp_version.py
+```
+
+This stamps a content hash into `index.html` (`style.css?v=…`, `app.js?v=…`, and `<meta name="site-version">`) and into `version.json`. Changed files get new URLs that no browser has cached, and `app.js` adds the same version to its data requests. Tabs that are already open check `version.json` when they come back into view (and every 5 minutes), and show a "Fresh receipts just dropped" bar with a Reload button when the site has changed. The validator fails if the stamp is out of date. A visitor who opens the page cold within 10 minutes of a deploy may still get the previous `index.html` once; their next visit or the update bar fixes it.
+

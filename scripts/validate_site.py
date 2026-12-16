@@ -85,6 +85,11 @@ for story in s:
     assert story['evidence']==want,(story['id'],'receipts differ from research; run python3 scripts/receipts.py --write',[ (a,b) for a,b in zip(story['evidence'],want) if a!=b] or (len(story['evidence']),len(want)))
     checked+=len(want)
 
+# Cache-busting stamp must match the current files (run scripts/stamp_version.py after editing docs/).
+from stamp_version import compute, current_stamp
+_v=compute(); assert current_stamp()==_v and json.loads((ROOT/'docs'/'version.json').read_text())['version']==_v, 'Site version stamp is stale: run python3 scripts/stamp_version.py'
+_html=(ROOT/'docs'/'index.html').read_text(); assert f'style.css?v={_v}' in _html and f'app.js?v={_v}' in _html, 'Asset links are not version-stamped'
+
 # Site files exist and the site no longer depends on raster images.
 for name in ['index.html','style.css','app.js']:
     assert (ROOT/'docs'/name).is_file(),name

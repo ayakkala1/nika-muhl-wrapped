@@ -372,3 +372,7 @@ dialog::backdrop{background:radial-gradient(circle at 30% 20%,rgba(255,47,176,.4
 /* Blue stories: the card is blue with white text, but the story page is paper, so its text stays ink. */
 .zine.c-blue{color:var(--ink)}
 .zine.c-blue .zine-mast span:nth-child(2){color:#fff}
+
+/* "New version" bar, shown when version.json changes while the page is open */
+.update-bar{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) rotate(-1deg);z-index:60;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--paper);padding:10px 12px 10px 18px;font-weight:700;font-size:1.1rem;box-shadow:5px 5px 0 var(--pink);border:3px solid var(--ink)}
+.update-bar button{background:var(--green);color:var(--ink);border:3px solid var(--paper);padding:4px 14px;font-weight:700}

@@ -1,3 +1,6 @@
+/* Site version stamped by scripts/stamp_version.py. Data requests carry it so a new deploy never mixes with old cached files. */
+const SITE_VERSION = document.querySelector('meta[name="site-version"]')?.content || 'dev';
+
 'use strict';
 const $ = s => document.querySelector(s);
 const escapeHTML = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -216,7 +219,7 @@ function setupEyes() {
 
 async function init() {
   try {
-    const responses = await Promise.all(['./data/stories.json','./data/league.json'].map(p=>fetch(p)));
+    const responses = await Promise.all(['./data/stories.json','./data/league.json'].map(p=>fetch(`${p}?v=${SITE_VERSION}`)));
     if(responses.some(r=>!r.ok)) throw new Error('Content could not load');
     const [content,league] = await Promise.all(responses.map(r=>r.json())); stories=content;teams=league.teams;
     const categories = ['All stories',...new Set(stories.map(s=>s.category))];
@@ -327,3 +330,28 @@ function setupGame() {
   $('#game-start').addEventListener('click', start);
 }
 setupGame();
+
+/* If the site is updated while a tab is open (phones keep tabs for days), offer a reload. */
+function watchForUpdates() {
+  if (SITE_VERSION === 'dev' || location.protocol === 'file:') return;
+  let shown = false;
+  const check = async () => {
+    if (shown || document.visibilityState !== 'visible') return;
+    try {
+      const r = await fetch(`./version.json?t=${Date.now()}`, {cache: 'no-store'});
+      const {version} = await r.json();
+      if (version && version !== SITE_VERSION) {
+        shown = true;
+        const bar = document.createElement('div');
+        bar.className = 'update-bar'; bar.setAttribute('role', 'status');
+        bar.innerHTML = '<span>Fresh receipts just dropped.</span><button type="button">Reload</button>';
+        bar.querySelector('button').addEventListener('click', () => location.reload());
+        document.body.append(bar);
+      }
+    } catch { /* offline or blocked: try again later */ }
+  };
+  document.addEventListener('visibilitychange', check);
+  setInterval(check, 5 * 60 * 1000);
+}
+watchForUpdates();
+

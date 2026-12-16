@@ -27,6 +27,7 @@ def compute():
 def stamped(html, v):
     html = re.sub(r'href="\./style\.css(\?v=[^"]*)?"', f'href="./style.css?v={v}"', html)
     html = re.sub(r'src="\./app\.js(\?v=[^"]*)?"', f'src="./app.js?v={v}"', html)
+    html = re.sub(r'og-image\.jpg(\?v=[^"]*)?"', f'og-image.jpg?v={v}"', html)  # link previews refetch a changed card
     meta = f'<meta name="site-version" content="{v}">'
     if 'name="site-version"' in html:
         html = re.sub(r'<meta name="site-version" content="[^"]*">', meta, html)

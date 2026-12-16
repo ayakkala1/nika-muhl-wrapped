@@ -232,7 +232,12 @@ async function init() {
   }
 }
 $('#filters').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;$('#filters').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderStories(b.dataset.category);showDoodle(b.dataset.category);});
-$('#story-grid').addEventListener('click',e=>{const b=e.target.closest('[data-story]');if(b)openStory(b.dataset.story);});
+// The whole card opens its story (the button stays as the keyboard and screen-reader target).
+$('#story-grid').addEventListener('click',e=>{
+  const card=e.target.closest('.story-card'); if(!card) return;
+  if(!e.target.closest('[data-story]') && String(getSelection())) return;  // let people select text without opening
+  const b=card.querySelector('[data-story]'); if(b) openStory(b.dataset.story);
+});
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-metric]');if(!b)return;metric=b.dataset.metric;$('.tabs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTable();});
 $('#team-search').addEventListener('input',renderTable);
 $('.close').addEventListener('click',()=>$('#story-dialog').close());

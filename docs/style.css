@@ -415,3 +415,5 @@ dialog::backdrop{background:radial-gradient(circle at 30% 20%,rgba(255,47,176,.4
   .void .s1{width:150px;height:140px;top:-50px;right:-70px;opacity:.55}
   .league .section-head>div{flex:1;min-width:0}
 }
+.story-card{cursor:pointer}
+.story-card:hover .card-button{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
